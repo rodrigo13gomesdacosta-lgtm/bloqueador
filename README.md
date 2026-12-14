@@ -1,8 +1,8 @@
-# Bloqueador
+# Xô Golpe!
 
 **Só toca quem você conhece.** App Android de código aberto que acaba com as ligações de spam e de números desconhecidos.
 
-Diferente dos apps de "lista de spam" (que sempre ficam pra trás, porque os golpistas trocam de número), o Bloqueador inverte a lógica:
+Diferente dos apps de "lista de spam" (que sempre ficam pra trás, porque os golpistas trocam de número), o Xô Golpe inverte a lógica:
 ele usa o **filtro de chamadas oficial do Android** (`CallScreeningService`) e decide **antes de o celular tocar**:
 quem está nos seus contatos toca, o resto não.
 
@@ -33,8 +33,10 @@ Prefere não recusar? Ative **"Só silenciar"**: a ligação chega, mas sem toca
 
 ## Instalar
 
+**📲 Baixar o app:** https://github.com/rodrigo13gomesdacosta-lgtm/bloqueador/releases/latest/download/XoGolpe.apk
+
 **Jeito fácil (sem programar):** na aba **Actions** do GitHub, abra a última execução bem-sucedida e baixe
-**Bloqueador-apk**. Descompacte, mande o `app-debug.apk` pro celular e instale
+**XoGolpe-apk**. Descompacte, mande o `app-debug.apk` pro celular e instale
 (o Android vai pedir para permitir "instalar apps desconhecidos").
 
 **Pelo Android Studio:** abra esta pasta, ligue o celular com depuração USB e clique em ▶ Run.
@@ -42,7 +44,7 @@ Prefere não recusar? Ative **"Só silenciar"**: a ligação chega, mas sem toca
 **Pela linha de comando:** `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
 
 ### Primeira vez
-1. Abra o app e toque em **Ativar**. Escolha *Bloqueador* como app de filtro de chamadas.
+1. Abra o app e toque em **Ativar**. Escolha *Xô Golpe* como app de filtro de chamadas.
 2. Toque em **Permitir** para o app ver seus contatos.
 3. Pronto: aparece "Você está protegido".
 

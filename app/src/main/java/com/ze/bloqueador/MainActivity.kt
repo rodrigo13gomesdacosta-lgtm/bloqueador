@@ -71,7 +71,7 @@ class MainActivity : Activity(), SharedPreferences.OnSharedPreferenceChangeListe
 
         // Cabeçalho
         val header = ui.vbox().apply { setPadding(ui.dp(20), ui.dp(18), ui.dp(20), ui.dp(8)) }
-        header.addView(ui.text("Bloqueador", 26f, bold = true))
+        header.addView(ui.text("Xô Golpe", 26f, bold = true))
         header.addView(ui.text("Só toca quem você conhece", 14f, c.muted))
         root.addView(header)
 

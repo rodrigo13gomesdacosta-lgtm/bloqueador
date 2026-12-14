@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -22,9 +27,17 @@ jobs:
       - name: Gerar APK
         run: ./gradlew assembleDebug
 
+      - name: Anexar APK na Release (link para compartilhar)
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk XoGolpe.apk
+          gh release upload "${{ github.event.release.tag_name }}" XoGolpe.apk --clobber
+
       - uses: actions/upload-artifact@v4
         with:
-          name: Bloqueador-apk
+          name: XoGolpe-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - uses: actions/upload-artifact@v4

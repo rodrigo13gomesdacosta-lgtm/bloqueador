@@ -14,6 +14,17 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    // Chave de "debug" fixa (versionada) para que cada APK gerado pelo GitHub
+    // instale por cima do anterior sem precisar desinstalar.
+    // Para a Play Store, use uma chave de release secreta (nunca no repositório).
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
     buildTypes {
         release { isMinifyEnabled = false }
     }
