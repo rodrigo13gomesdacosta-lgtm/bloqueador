@@ -162,7 +162,13 @@ class MainActivity : Activity(), SharedPreferences.OnSharedPreferenceChangeListe
         when (tab) {
             TAB_HOME -> renderHome()
             TAB_HISTORY -> renderHistory()
-            else -> renderRules()
+            else -> {
+                renderRules()
+                content.addView(ui.text("Xô Golpe · Feito por Rodrigo Gomes", 12f, c.muted).apply {
+                    gravity = Gravity.CENTER
+                    setPadding(0, ui.dp(24), 0, 0)
+                }, LinearLayout.LayoutParams(-1, -2))
+            }
         }
     }
 
