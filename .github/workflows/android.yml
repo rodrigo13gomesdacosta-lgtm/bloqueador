@@ -4,8 +4,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-  release:
-    types: [published]
 
 permissions:
   contents: write
@@ -27,13 +25,16 @@ jobs:
       - name: Gerar APK
         run: ./gradlew assembleDebug
 
-      - name: Anexar APK na Release (link para compartilhar)
-        if: github.event_name == 'release'
+      - name: Publicar Release com o APK (link para compartilhar)
+        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk XoGolpe.apk
-          gh release upload "${{ github.event.release.tag_name }}" XoGolpe.apk --clobber
+          gh release create "v1.${{ github.run_number }}" XoGolpe.apk \
+            --target "${{ github.sha }}" --latest \
+            --title "Xô Golpe 1.${{ github.run_number }}" \
+            --notes-file .github/release-notes.md
 
       - uses: actions/upload-artifact@v4
         with:
