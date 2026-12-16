@@ -7,3 +7,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "BloqueadorDoZe"
 include(":app")
+include(":financas")

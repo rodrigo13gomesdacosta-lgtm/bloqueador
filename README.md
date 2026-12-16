@@ -89,3 +89,16 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md). Ideias bem-vindas:
 ## Licença
 
 [MIT](LICENSE): use, modifique e distribua à vontade.
+
+---
+
+# Minhas Finanças Controladas
+
+App Android (pasta `financas/`) para anotar gastos e entradas, ver quanto sobra no mês, para onde foi o dinheiro e
+quanto está guardado em cada caixinha. Os dados ficam só no celular (sem permissão de internet), com cópia de segurança
+para copiar e importar.
+
+**📲 Baixar o app:** https://github.com/rodrigo13gomesdacosta-lgtm/bloqueador/releases/download/financas/MinhasFinancas.apk
+
+A tela é a página `financas/src/main/assets/index.html`, aberta num WebView. O GitHub gera o APK a cada mudança na pasta
+`financas/` (workflow *Minhas Finanças (APK)*) e o publica na Release `financas`.
